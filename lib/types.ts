@@ -52,10 +52,49 @@ export interface Equipment {
 // Status wyjazdu
 export type TripStatus = 'planned' | 'in-progress' | 'completed' | 'cancelled'
 
+// Event typu timeline dla wyjazdu
+export type TripEventType = 
+  | 'created' 
+  | 'edited' 
+  | 'status_changed' 
+  | 'task_added'
+  | 'task_completed'
+  | 'attachment_added'
+  | 'comment_added'
+
+export interface TripEvent {
+  id: string
+  type: TripEventType
+  description: string
+  timestamp: string
+  userId?: string
+  metadata?: Record<string, unknown>
+}
+
+// Zadanie do wykonania
+export interface TripTask {
+  id: string
+  title: string
+  completed: boolean
+  createdAt: string
+  completedAt?: string
+}
+
+// Załącznik
+export interface TripAttachment {
+  id: string
+  name: string
+  type: 'image' | 'document' | 'protocol'
+  url: string // placeholder - w POC tylko nazwa
+  uploadedBy: 'coordinator' | 'team'
+  uploadedAt: string
+}
+
 // Wyjazd
 export interface Trip {
   id: string
   clientId: string
+  orderId?: string // Powiazanie ze zleceniem
   date: string // ISO date string
   startTime: string // HH:mm
   endTime?: string // HH:mm
@@ -64,6 +103,9 @@ export interface Trip {
   equipmentIds: string[]
   status: TripStatus
   notes?: string
+  events?: TripEvent[]
+  tasks?: TripTask[]
+  attachments?: TripAttachment[]
   createdAt: string
   updatedAt: string
 }

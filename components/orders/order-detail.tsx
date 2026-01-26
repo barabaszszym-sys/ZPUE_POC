@@ -7,6 +7,7 @@ import { orderStatusConfig, orderStatusFlow, productTypes } from '@/lib/types'
 import { OrderTimeline } from './order-timeline'
 import { OrderRealizationCard } from './order-realization'
 import { RealizationDialog } from './realization-dialog'
+import { OrderTripsWidget } from './order-trips-widget'
 import { getOrderById, saveOrder } from '@/lib/local-storage'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -286,11 +287,15 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
           </CardContent>
         </Card>
 
-        {/* Realizacja - prawa strona (1/3) */}
-        <div className="lg:col-span-1">
+        {/* Realizacja + Wyjazdy - prawa strona (1/3) */}
+        <div className="lg:col-span-1 space-y-6">
           <OrderRealizationCard 
             realization={order.realization} 
             onManage={handleManageRealization} 
+          />
+          <OrderTripsWidget 
+            order={order} 
+            onTripAdded={() => loadOrder()}
           />
         </div>
       </div>

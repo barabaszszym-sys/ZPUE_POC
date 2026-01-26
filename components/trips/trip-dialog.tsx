@@ -3,7 +3,7 @@
 import React from "react"
 
 import { useState, useEffect } from 'react'
-import type { Trip, Client, Team, Vehicle, Equipment, TripStatus } from '@/lib/types'
+import type { Trip, Client, Team, Vehicle, Equipment, TripStatus, Order } from '@/lib/types'
 import {
   Dialog,
   DialogContent,
@@ -35,6 +35,9 @@ interface TripDialogProps {
   vehicles: Vehicle[]
   equipment: Equipment[]
   onSave: (trip: Trip) => void
+  // Opcjonalnie - tryb zlecenia
+  orders?: Order[]
+  forOrder?: Order // Jesli ustawione, wyjazd jest dla konkretnego zlecenia
 }
 
 export function TripDialog({
@@ -47,9 +50,12 @@ export function TripDialog({
   vehicles,
   equipment,
   onSave,
+  orders,
+  forOrder,
 }: TripDialogProps) {
   const [formData, setFormData] = useState({
     clientId: '',
+    orderId: '',
     date: format(selectedDate, 'yyyy-MM-dd'),
     startTime: '08:00',
     endTime: '',
@@ -64,6 +70,7 @@ export function TripDialog({
     if (trip) {
       setFormData({
         clientId: trip.clientId,
+        orderId: trip.orderId || '',
         date: trip.date,
         startTime: trip.startTime,
         endTime: trip.endTime || '',
@@ -74,8 +81,14 @@ export function TripDialog({
         notes: trip.notes || '',
       })
     } else {
+      // Jesli forOrder, ustaw od razu orderId i clientId
+      const defaultClientId = forOrder 
+        ? clients.find(c => c.name === forOrder.clientName)?.id || ''
+        : ''
+      
       setFormData({
-        clientId: '',
+        clientId: defaultClientId,
+        orderId: forOrder?.id || '',
         date: format(selectedDate, 'yyyy-MM-dd'),
         startTime: '08:00',
         endTime: '',
@@ -83,10 +96,10 @@ export function TripDialog({
         vehicleId: '',
         equipmentIds: [],
         status: 'planned',
-        notes: '',
+        notes: forOrder ? `Zlecenie: ${forOrder.id}\nWyrob: ${forOrder.productType}\nAdres: ${forOrder.installationAddress}` : '',
       })
     }
-  }, [trip, selectedDate, open])
+  }, [trip, selectedDate, open, forOrder, clients])
   
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -94,6 +107,7 @@ export function TripDialog({
     const newTrip: Trip = {
       id: trip?.id || `trip-${Date.now()}`,
       clientId: formData.clientId,
+      orderId: formData.orderId || undefined,
       date: formData.date,
       startTime: formData.startTime,
       endTime: formData.endTime || undefined,
@@ -119,7 +133,8 @@ export function TripDialog({
     }))
   }
   
-  const isValid = formData.clientId && formData.teamId && formData.vehicleId && formData.date && formData.startTime
+  const hasClientOrOrder = forOrder || formData.orderId || formData.clientId
+  const isValid = hasClientOrOrder && formData.teamId && formData.vehicleId && formData.date && formData.startTime
   
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -131,24 +146,73 @@ export function TripDialog({
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="client">Klient *</Label>
-            <Select
-              value={formData.clientId}
-              onValueChange={(value) => setFormData(prev => ({ ...prev, clientId: value }))}
-            >
-              <SelectTrigger id="client">
-                <SelectValue placeholder="Wybierz klienta" />
-              </SelectTrigger>
-              <SelectContent>
-                {clients.map(client => (
-                  <SelectItem key={client.id} value={client.id}>
-                    {client.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+          {/* Pole zlecenie lub klient - zalezne od kontekstu */}
+          {forOrder ? (
+            // Tryb zlecenia - pokazujemy info o zleceniu (tylko do odczytu)
+            <div className="space-y-2">
+              <Label>Zlecenie</Label>
+              <div className="p-3 bg-muted rounded-md">
+                <p className="font-medium text-sm">{forOrder.id.slice(0, 18)}</p>
+                <p className="text-sm text-muted-foreground">{forOrder.clientName}</p>
+              </div>
+            </div>
+          ) : orders && orders.length > 0 ? (
+            // Tryb z lista zlecen do wyboru
+            <div className="space-y-2">
+              <Label htmlFor="order">Zlecenie *</Label>
+              <Select
+                value={formData.orderId}
+                onValueChange={(value) => {
+                  const selectedOrder = orders.find(o => o.id === value)
+                  const clientId = selectedOrder 
+                    ? clients.find(c => c.name === selectedOrder.clientName)?.id || ''
+                    : ''
+                  setFormData(prev => ({ 
+                    ...prev, 
+                    orderId: value,
+                    clientId,
+                    notes: selectedOrder 
+                      ? `Zlecenie: ${selectedOrder.id}\nWyrob: ${selectedOrder.productType}\nAdres: ${selectedOrder.installationAddress}`
+                      : prev.notes
+                  }))
+                }}
+              >
+                <SelectTrigger id="order">
+                  <SelectValue placeholder="Wybierz zlecenie" />
+                </SelectTrigger>
+                <SelectContent>
+                  {orders.map(order => (
+                    <SelectItem key={order.id} value={order.id}>
+                      <span className="flex flex-col">
+                        <span className="font-mono text-xs">{order.id.slice(0, 12)}...</span>
+                        <span className="text-xs text-muted-foreground">{order.clientName}</span>
+                      </span>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          ) : (
+            // Standardowy tryb - wybor klienta
+            <div className="space-y-2">
+              <Label htmlFor="client">Klient *</Label>
+              <Select
+                value={formData.clientId}
+                onValueChange={(value) => setFormData(prev => ({ ...prev, clientId: value }))}
+              >
+                <SelectTrigger id="client">
+                  <SelectValue placeholder="Wybierz klienta" />
+                </SelectTrigger>
+                <SelectContent>
+                  {clients.map(client => (
+                    <SelectItem key={client.id} value={client.id}>
+                      {client.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
           
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
