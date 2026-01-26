@@ -4,7 +4,7 @@ import React from "react"
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import type { Order, ProductType } from '@/lib/types'
+import type { Order, ProductType, OrderEvent } from '@/lib/types'
 import { productTypes } from '@/lib/types'
 import { saveOrder } from '@/lib/local-storage'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -90,6 +90,15 @@ export function OrderForm() {
 
     setIsSubmitting(true)
 
+    const createdAt = new Date().toISOString()
+    
+    const initialEvent: OrderEvent = {
+      id: `event-${Date.now()}`,
+      type: 'created',
+      description: 'Zlecenie zostalo utworzone',
+      timestamp: createdAt,
+    }
+
     const order: Order = {
       id: `order-${Date.now()}`,
       reportDate: formData.reportDate,
@@ -105,8 +114,9 @@ export function OrderForm() {
       acceptedCostWarning: formData.acceptedCostWarning,
       acceptedPrivacyPolicy: formData.acceptedPrivacyPolicy,
       status: 'new',
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+      events: [initialEvent],
+      createdAt,
+      updatedAt: createdAt,
     }
 
     saveOrder(order)

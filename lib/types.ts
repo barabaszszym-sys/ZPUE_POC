@@ -108,6 +108,41 @@ export const orderStatusConfig: Record<OrderStatus, { label: string; color: stri
 // Kolejność statusów do dropdown
 export const orderStatusFlow: OrderStatus[] = ['new', 'evaluation', 'pending', 'in-progress', 'completed', 'rejected']
 
+// Typ realizacji
+export type RealizationType = 'warranty' | 'paid'
+
+export const realizationTypeConfig: Record<RealizationType, { label: string; color: string; bgColor: string }> = {
+  'warranty': { label: 'Reklamacja (gwarancja)', color: 'text-green-700', bgColor: 'bg-green-100' },
+  'paid': { label: 'Dodatkowo platne', color: 'text-blue-700', bgColor: 'bg-blue-100' },
+}
+
+// Realizacja zlecenia
+export interface OrderRealization {
+  type: RealizationType | null
+  workScope: string // Zakres prac
+  estimatedCost: number | null // Wycena
+  notes: string // Uwagi
+}
+
+// Event typu timeline
+export type OrderEventType = 
+  | 'created' 
+  | 'edited' 
+  | 'status_changed' 
+  | 'realization_updated'
+  | 'trip_assigned'
+  | 'trip_completed'
+  | 'comment_added'
+
+export interface OrderEvent {
+  id: string
+  type: OrderEventType
+  description: string
+  timestamp: string
+  userId?: string // W przyszlosci - kto wykonał akcję
+  metadata?: Record<string, unknown>
+}
+
 // Zgłoszenie / Zlecenie
 export interface Order {
   id: string
@@ -124,6 +159,8 @@ export interface Order {
   acceptedCostWarning: boolean // Checkbox o kosztach
   acceptedPrivacyPolicy: boolean // Checkbox RODO
   status: OrderStatus
+  realization?: OrderRealization // Dane realizacji
+  events: OrderEvent[] // Historia zdarzeń
   createdAt: string
   updatedAt: string
 }

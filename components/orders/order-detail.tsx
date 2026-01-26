@@ -2,8 +2,10 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
-import type { Order, OrderStatus } from '@/lib/types'
+import type { Order, OrderStatus, OrderEvent } from '@/lib/types'
 import { orderStatusConfig, orderStatusFlow, productTypes } from '@/lib/types'
+import { OrderTimeline } from './order-timeline'
+import { OrderRealizationCard } from './order-realization'
 import { getOrderById, saveOrder } from '@/lib/local-storage'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -50,7 +52,8 @@ import {
   AlertCircle,
   Phone,
   Mail,
-  Paperclip
+  Paperclip,
+  Clock
 } from 'lucide-react'
 
 interface OrderDetailProps {
@@ -78,7 +81,16 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
 
   const handleStatusChange = (newStatus: OrderStatus) => {
     if (!order) return
-    const updated = { ...order, status: newStatus }
+    const oldStatus = order.status
+    const newEvent: OrderEvent = {
+      id: `event-${Date.now()}`,
+      type: 'status_changed',
+      description: `Status zmieniony z "${orderStatusConfig[oldStatus].label}" na "${orderStatusConfig[newStatus].label}"`,
+      timestamp: new Date().toISOString(),
+      metadata: { oldStatus, newStatus }
+    }
+    const events = order.events || []
+    const updated = { ...order, status: newStatus, events: [...events, newEvent] }
     saveOrder(updated)
     setOrder(updated)
     setEditedOrder(updated)
@@ -86,23 +98,55 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
 
   const handleArchive = () => {
     if (!order) return
-    const updated = { ...order, status: 'archived' as OrderStatus }
+    const newEvent: OrderEvent = {
+      id: `event-${Date.now()}`,
+      type: 'status_changed',
+      description: 'Zlecenie zostalo zarchiwizowane',
+      timestamp: new Date().toISOString()
+    }
+    const events = order.events || []
+    const updated = { ...order, status: 'archived' as OrderStatus, events: [...events, newEvent] }
     saveOrder(updated)
     setOrder(updated)
     setEditedOrder(updated)
     setArchiveDialogOpen(false)
   }
 
+  const addEvent = useCallback((
+    type: OrderEvent['type'], 
+    description: string, 
+    metadata?: Record<string, unknown>
+  ) => {
+    if (!order) return
+    const newEvent: OrderEvent = {
+      id: `event-${Date.now()}`,
+      type,
+      description,
+      timestamp: new Date().toISOString(),
+      metadata
+    }
+    const events = order.events || []
+    const updated = { ...order, events: [...events, newEvent] }
+    saveOrder(updated)
+    setOrder(updated)
+    setEditedOrder(updated)
+  }, [order])
+
   const handleSaveEdit = () => {
     if (!editedOrder) return
     saveOrder(editedOrder)
     setOrder(editedOrder)
+    addEvent('edited', 'Zlecenie zostalo zaktualizowane')
     setIsEditing(false)
   }
 
   const handleCancelEdit = () => {
     setEditedOrder(order)
     setIsEditing(false)
+  }
+
+  const handleManageRealization = () => {
+    router.push(`/zlecenia/${orderId}/realizacja`)
   }
 
   if (!order) {
@@ -206,6 +250,30 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
           )}
         </CardContent>
       </Card>
+
+      {/* Sekcja Timeline + Realizacja */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Timeline - lewa strona (2/3) */}
+        <Card className="lg:col-span-2">
+          <CardHeader className="pb-3">
+            <CardTitle className="text-base flex items-center gap-2">
+              <Clock className="h-4 w-4" />
+              Historia zlecenia
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <OrderTimeline events={order.events || []} />
+          </CardContent>
+        </Card>
+
+        {/* Realizacja - prawa strona (1/3) */}
+        <div className="lg:col-span-1">
+          <OrderRealizationCard 
+            realization={order.realization} 
+            onManage={handleManageRealization} 
+          />
+        </div>
+      </div>
 
       {/* Dialog archiwizacji */}
       <AlertDialog open={archiveDialogOpen} onOpenChange={setArchiveDialogOpen}>
