@@ -10,7 +10,7 @@ export default function DashboardPage() {
     <div className="flex min-h-screen flex-col">
       <DashboardHeader
         title="Dashboard"
-        description="Przeglad aktywnosci i statystyk ekip serwisowych"
+        description="Przegląd aktywności i statystyk ekip serwisowych"
       />
       <div className="flex-1 p-6 space-y-6">
         {/* Quick actions */}
@@ -19,17 +19,17 @@ export default function DashboardPage() {
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
                 <FileText className="h-4 w-4 text-primary" />
-                Zgloszenie
+                Zgłoszenie
               </CardTitle>
               <CardDescription>
-                Zglos usterke lub problem
+                Zgłoś usterkę lub problem
               </CardDescription>
             </CardHeader>
             <CardContent>
               <Link href="/zlecenia/nowe">
                 <Button className="w-full gap-2">
                   <Plus className="h-4 w-4" />
-                  Nowe zgloszenie
+                  Nowe zgłoszenie
                 </Button>
               </Link>
             </CardContent>
@@ -86,13 +86,13 @@ export default function DashboardPage() {
                 Wyjazdy
               </CardTitle>
               <CardDescription>
-                Przegladaj wyjazdy
+                Przeglądaj wyjazdy
               </CardDescription>
             </CardHeader>
             <CardContent>
               <Link href="/wyjazdy">
                 <Button variant="outline" className="w-full gap-2 bg-transparent">
-                  Lista wyjazdow
+                  Lista wyjazdów
                 </Button>
               </Link>
             </CardContent>

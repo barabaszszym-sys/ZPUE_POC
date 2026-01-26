@@ -91,7 +91,7 @@ export const mockTeams: Team[] = [
 
 export const mockVehicles: Vehicle[] = [
   { id: 'vehicle-1', brand: 'Mercedes', model: 'Sprinter', plateNumber: 'WA 12345', type: 'van', currentLocation: 'Baza - Warszawa' },
-  { id: 'vehicle-2', brand: 'Ford', model: 'Transit', plateNumber: 'WA 67890', type: 'van', currentLocation: 'U klienta - Krakow' },
+  { id: 'vehicle-2', brand: 'Ford', model: 'Transit', plateNumber: 'WA 67890', type: 'van', currentLocation: 'U klienta - Kraków' },
   { id: 'vehicle-3', brand: 'Iveco', model: 'Daily', plateNumber: 'WA 11111', type: 'truck', currentLocation: 'W trasie' },
   { id: 'vehicle-4', brand: 'Volkswagen', model: 'Caddy', plateNumber: 'WA 22222', type: 'car', currentLocation: 'Baza - Warszawa' },
 ]
@@ -123,7 +123,7 @@ function generateMockTrips(): Trip[] {
       vehicleId: 'vehicle-1',
       equipmentIds: ['equip-1', 'equip-5'],
       status: 'in-progress',
-      notes: 'Zlecenie: order-1001\nWyrob: Rozdzielnice niskiego napiecia\nAdres: ul. Przemyslowa 15, 02-255 Warszawa',
+      notes: 'Zlecenie: order-1001\nWyrób: Rozdzielnice niskiego napięcia\nAdres: ul. Przemysłowa 15, 02-255 Warszawa',
       events: [
         { id: 'tev-1', type: 'created', description: 'Wyjazd utworzony', timestamp: '2026-01-20T10:00:00Z' },
       ],
@@ -140,7 +140,7 @@ function generateMockTrips(): Trip[] {
       vehicleId: 'vehicle-2',
       equipmentIds: ['equip-1', 'equip-6'],
       status: 'planned',
-      notes: 'Zlecenie: order-1003\nWyrob: Magazyny energii\nAdres: ul. Nadmorska 25, 80-001 Gdansk',
+      notes: 'Zlecenie: order-1003\nWyrób: Magazyny energii\nAdres: ul. Nadmorska 25, 80-001 Gdańsk',
       events: [
         { id: 'tev-2', type: 'created', description: 'Wyjazd utworzony', timestamp: '2026-01-22T14:00:00Z' },
       ],
@@ -158,7 +158,7 @@ function generateMockTrips(): Trip[] {
       vehicleId: 'vehicle-3',
       equipmentIds: ['equip-1', 'equip-2', 'equip-6'],
       status: 'completed',
-      notes: 'Zlecenie: order-1005\nWyrob: Rozdzielnice sredniego napiecia\nAdres: ul. Biznesowa 42, 60-200 Poznan',
+      notes: 'Zlecenie: order-1005\nWyrób: Rozdzielnice średniego napięcia\nAdres: ul. Biznesowa 42, 60-200 Poznań',
       events: [
         { id: 'tev-3', type: 'created', description: 'Wyjazd utworzony', timestamp: '2026-01-12T09:00:00Z' },
         { id: 'tev-4', type: 'status_changed', description: 'Status zmieniony na "Zakonczony"', timestamp: '2026-01-14T15:00:00Z' },
@@ -208,14 +208,14 @@ function generateMockTrips(): Trip[] {
         vehicleId: template.vehicleId,
         equipmentIds: template.equipmentIds,
         status,
-        notes: Math.random() > 0.7 ? 'Przeglad okresowy instalacji' : undefined,
+        notes: Math.random() > 0.7 ? 'Przegląd okresowy instalacji' : undefined,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       })
     }
   }
   
-  // Dodaj wyjazdy powiazane ze zleceniami
+  // Dodaj wyjazdy powiązane ze zleceniami
   trips.push(...orderTrips)
   
   return trips.sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime))
@@ -230,10 +230,10 @@ export const mockOrders: Order[] = [
     reportDate: '2026-01-15',
     clientName: 'Fabryka Mebli Kowalski',
     orderSymbol: 'ZAM/2026/001',
-    productType: 'Rozdzielnice niskiego napiecia' as ProductType,
+    productType: 'Rozdzielnice niskiego napięcia' as ProductType,
     serialNumber: 'RNN-2024-00125',
-    installationAddress: 'ul. Przemyslowa 15, 02-255 Warszawa',
-    defectDescription: 'Uszkodzony wylacznik glowny - nie zalaczy sie po wyladowaniu atmosferycznym.',
+    installationAddress: 'ul. Przemysłowa 15, 02-255 Warszawa',
+    defectDescription: 'Uszkodzony wyłącznik główny - nie załączy się po wyładowaniu atmosferycznym.',
     attachments: [],
     contactPhone: '+48 22 123 45 67',
     contactEmail: 'biuro@meblekowalski.pl',
@@ -243,10 +243,10 @@ export const mockOrders: Order[] = [
     realization: {
       type: 'warranty',
       costs: [
-        { id: 'cost-1', name: 'Wymiana wylacznika glownego', price: 1500 },
+        { id: 'cost-1', name: 'Wymiana wyłącznika głównego', price: 1500 },
         { id: 'cost-2', name: 'Dojazd ekipy', price: 350 },
       ],
-      workScope: 'Wymiana uszkodzonego wylacznika glownego z diagnostyka instalacji',
+      workScope: 'Wymiana uszkodzonego wyłącznika głównego z diagnostyką instalacji',
       estimatedCost: 1850,
       notes: ''
     },
@@ -264,7 +264,7 @@ export const mockOrders: Order[] = [
     orderSymbol: 'ZAM/2026/002',
     productType: 'Stacje ladowania samochodow elektrycznych' as ProductType,
     serialNumber: 'SLE-2025-00048',
-    installationAddress: 'ul. Handlowa 100, 30-001 Krakow',
+    installationAddress: 'ul. Handlowa 100, 30-001 Kraków',
     defectDescription: 'Stacja ladowania nie komunikuje sie z aplikacja mobilna. Ladowanie dziala, ale brak danych w systemie.',
     attachments: [],
     contactPhone: '+48 12 987 65 43',
@@ -285,7 +285,7 @@ export const mockOrders: Order[] = [
     orderSymbol: 'ZAM/2026/003',
     productType: 'Magazyny energii' as ProductType,
     serialNumber: 'ME-2024-00089',
-    installationAddress: 'ul. Nadmorska 25, 80-001 Gdansk',
+    installationAddress: 'ul. Nadmorska 25, 80-001 Gdańsk',
     defectDescription: 'Spadek pojemnosci magazynu energii o 30%. Podejrzenie uszkodzenia modulu baterii.',
     attachments: [],
     contactPhone: '+48 58 111 22 33',
@@ -318,7 +318,7 @@ export const mockOrders: Order[] = [
     orderSymbol: 'ZAM/2026/004',
     productType: 'Kontenerowe stacje transformatorowe' as ProductType,
     serialNumber: 'KST-2023-00156',
-    installationAddress: 'ul. Medyczna 8, 50-100 Wroclaw',
+    installationAddress: 'ul. Medyczna 8, 50-100 Wrocław',
     defectDescription: 'Alarm przegrzania transformatora. Wymagana pilna diagnostyka.',
     attachments: [],
     contactPhone: '+48 71 444 55 66',
@@ -337,9 +337,9 @@ export const mockOrders: Order[] = [
     reportDate: '2026-01-10',
     clientName: 'Biurowiec Skyline',
     orderSymbol: 'ZAM/2026/005',
-    productType: 'Rozdzielnice sredniego napiecia' as ProductType,
+    productType: 'Rozdzielnice średniego napięcia' as ProductType,
     serialNumber: 'RSN-2024-00078',
-    installationAddress: 'ul. Biznesowa 42, 60-200 Poznan',
+    installationAddress: 'ul. Biznesowa 42, 60-200 Poznań',
     defectDescription: 'Przeglad okresowy rozdzielnicy SN zgodnie z harmonogramem.',
     attachments: [],
     contactPhone: '+48 61 777 88 99',

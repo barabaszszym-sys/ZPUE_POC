@@ -35,8 +35,8 @@ const mainMenuItems = [
 const settingsMenuItems = [
   { name: "Ekipy", href: "/ekipy", icon: Users },
   { name: "Samochody", href: "/samochody", icon: Car },
-  { name: "Sprzet", href: "/sprzet", icon: Wrench },
-  { name: "Slowniki", href: "/slowniki", icon: BookOpen },
+  { name: "Sprzęt", href: "/sprzet", icon: Wrench },
+  { name: "Słowniki", href: "/slowniki", icon: BookOpen },
 ]
 
 export function Sidebar() {
@@ -81,7 +81,7 @@ export function Sidebar() {
             </div>
             <div>
               <h1 className="text-lg font-semibold text-foreground">{"ZPUE"}</h1>
-              <p className="text-xs text-muted-foreground">Panel zarzadzania</p>
+              <p className="text-xs text-muted-foreground">Panel zarządzania</p>
             </div>
           </div>
         </div>

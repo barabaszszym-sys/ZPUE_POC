@@ -94,7 +94,7 @@ export interface TripAttachment {
 export interface Trip {
   id: string
   clientId: string
-  orderId?: string // Powiazanie ze zleceniem
+  orderId?: string // Powiązanie ze zleceniem
   date: string // ISO date string
   startTime: string // HH:mm
   endTime?: string // HH:mm
@@ -140,9 +140,9 @@ export type OrderStatus = 'new' | 'evaluation' | 'pending' | 'in-progress' | 'co
 export const orderStatusConfig: Record<OrderStatus, { label: string; color: string; bgColor: string }> = {
   'new': { label: 'Nowe', color: 'text-blue-700', bgColor: 'bg-blue-100' },
   'evaluation': { label: 'W ocenie', color: 'text-purple-700', bgColor: 'bg-purple-100' },
-  'pending': { label: 'Oczekujace', color: 'text-indigo-700', bgColor: 'bg-indigo-100' },
+  'pending': { label: 'Oczekujące', color: 'text-indigo-700', bgColor: 'bg-indigo-100' },
   'in-progress': { label: 'W realizacji', color: 'text-amber-700', bgColor: 'bg-amber-100' },
-  'completed': { label: 'Zakonczone', color: 'text-green-700', bgColor: 'bg-green-100' },
+  'completed': { label: 'Zakończone', color: 'text-green-700', bgColor: 'bg-green-100' },
   'rejected': { label: 'Odrzucone', color: 'text-red-700', bgColor: 'bg-red-100' },
   'archived': { label: 'Zarchiwizowane', color: 'text-gray-700', bgColor: 'bg-gray-100' },
 }
@@ -155,7 +155,7 @@ export type RealizationType = 'warranty' | 'paid'
 
 export const realizationTypeConfig: Record<RealizationType, { label: string; color: string; bgColor: string }> = {
   'warranty': { label: 'Reklamacja (gwarancja)', color: 'text-green-700', bgColor: 'bg-green-100' },
-  'paid': { label: 'Dodatkowo platne', color: 'text-blue-700', bgColor: 'bg-blue-100' },
+  'paid': { label: 'Dodatkowo płatne', color: 'text-blue-700', bgColor: 'bg-blue-100' },
 }
 
 // Koszt w realizacji
@@ -189,7 +189,7 @@ export interface OrderEvent {
   type: OrderEventType
   description: string
   timestamp: string
-  userId?: string // W przyszlosci - kto wykonał akcję
+  userId?: string // W przyszłości - kto wykonał akcję
   metadata?: Record<string, unknown>
 }
 

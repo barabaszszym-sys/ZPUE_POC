@@ -50,10 +50,10 @@ export function OrderForm() {
       newErrors.clientName = 'Nazwa klienta jest wymagana'
     }
     if (!formData.orderSymbol.trim()) {
-      newErrors.orderSymbol = 'Symbol zamowienia/faktury jest wymagany'
+      newErrors.orderSymbol = 'Symbol zamówienia/faktury jest wymagany'
     }
     if (!formData.productType) {
-      newErrors.productType = 'Wybierz nazwe wyrobu'
+      newErrors.productType = 'Wybierz nazwę wyrobu'
     }
     if (!formData.serialNumber.trim()) {
       newErrors.serialNumber = 'Nr fabryczny jest wymagany'
@@ -70,7 +70,7 @@ export function OrderForm() {
     if (!formData.contactEmail.trim()) {
       newErrors.contactEmail = 'E-mail kontaktowy jest wymagany'
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.contactEmail)) {
-      newErrors.contactEmail = 'Nieprawidlowy format e-mail'
+      newErrors.contactEmail = 'Nieprawidłowy format e-mail'
     }
     if (!formData.acceptedCostWarning) {
       newErrors.acceptedCostWarning = 'Wymagana akceptacja'
@@ -95,7 +95,7 @@ export function OrderForm() {
     const initialEvent: OrderEvent = {
       id: `event-${Date.now()}`,
       type: 'created',
-      description: 'Zlecenie zostalo utworzone',
+      description: 'Zlecenie zostało utworzone',
       timestamp: createdAt,
     }
 
@@ -322,9 +322,9 @@ export function OrderForm() {
               />
               <div className="space-y-1">
                 <Label htmlFor="acceptedCostWarning" className="text-sm font-normal leading-relaxed cursor-pointer">
-                  W przypadku nieuzasadnionego zgloszenia reklamacyjnego (z tytulu gwarancji lub rekojmi) 
-                  zglaszajacy zostanie obciazony kosztami poniesionymi przez ZPUE S.A., powstalymi w zwiazku 
-                  ze zgloszeniem. *
+                  W przypadku nieuzasadnionego zgłoszenia reklamacyjnego (z tytułu gwarancji lub rękojmi) 
+                  zgłaszający zostanie obciążony kosztami poniesionymi przez ZPUE S.A., powstałymi w związku 
+                  ze zgłoszeniem. *
                 </Label>
                 {errors.acceptedCostWarning && (
                   <p className="text-xs text-destructive">{errors.acceptedCostWarning}</p>

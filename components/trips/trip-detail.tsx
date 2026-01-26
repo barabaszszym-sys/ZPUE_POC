@@ -111,7 +111,7 @@ export function TripDetail({ tripId }: TripDetailProps) {
   if (!trip) {
     return (
       <div className="flex items-center justify-center h-64">
-        <p className="text-muted-foreground">Ladowanie...</p>
+        <p className="text-muted-foreground">Ładowanie...</p>
       </div>
     )
   }
@@ -124,7 +124,7 @@ export function TripDetail({ tripId }: TripDetailProps) {
       <div className="flex items-center justify-between">
         <Button variant="ghost" onClick={() => router.back()} className="gap-2">
           <ArrowLeft className="h-4 w-4" />
-          Powrot
+          Powrót
         </Button>
         
         <div className="flex items-center gap-3">
@@ -223,12 +223,12 @@ export function TripDetail({ tripId }: TripDetailProps) {
             </div>
           </div>
 
-          {/* Sprzet */}
+          {/* Sprzęt */}
           {equipmentList.length > 0 && (
             <div className="mt-6 pt-6 border-t">
               <div className="flex items-center gap-2 mb-3">
                 <Wrench className="h-4 w-4 text-muted-foreground" />
-                <span className="text-sm font-medium">Sprzet dodatkowy</span>
+                <span className="text-sm font-medium">Sprzęt dodatkowy</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {equipmentList.map(eq => (
@@ -269,7 +269,7 @@ export function TripDetail({ tripId }: TripDetailProps) {
           </TabsTrigger>
           <TabsTrigger value="attachments" className="gap-2">
             <Paperclip className="h-4 w-4" />
-            Zalaczniki
+            Załączniki
             {(trip.attachments?.length || 0) > 0 && (
               <Badge variant="secondary" className="ml-1 h-5 px-1.5">
                 {trip.attachments?.length || 0}
@@ -292,7 +292,7 @@ export function TripDetail({ tripId }: TripDetailProps) {
         <TabsContent value="tasks" className="mt-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Lista zadan</CardTitle>
+              <CardTitle className="text-base">Lista zadań</CardTitle>
             </CardHeader>
             <CardContent>
               <TripTasks 
@@ -308,7 +308,7 @@ export function TripDetail({ tripId }: TripDetailProps) {
         <TabsContent value="attachments" className="mt-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Zalaczniki</CardTitle>
+              <CardTitle className="text-base">Załączniki</CardTitle>
             </CardHeader>
             <CardContent>
               <TripAttachments 

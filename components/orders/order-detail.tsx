@@ -190,7 +190,7 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
           className="gap-2"
         >
           <ArrowLeft className="h-4 w-4" />
-          Powrot do listy
+              Powrót do listy
         </Button>
 
         <div className="flex items-center gap-3">
@@ -304,7 +304,7 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
       <AlertDialog open={archiveDialogOpen} onOpenChange={setArchiveDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Archiwizowac zlecenie?</AlertDialogTitle>
+            <AlertDialogTitle>Archiwizować zlecenie?</AlertDialogTitle>
             <AlertDialogDescription>
               Zlecenie zostanie przeniesione do archiwum. Mozesz je pozniej przywrocic zmieniajac status.
             </AlertDialogDescription>
