@@ -1,5 +1,5 @@
 import type { Client, Team, Vehicle, Equipment, Trip, Order } from './types'
-import { mockClients, mockTeams, mockVehicles, mockEquipment, mockTrips } from './mock-data'
+import { mockClients, mockTeams, mockVehicles, mockEquipment, mockTrips, mockOrders } from './mock-data'
 
 const STORAGE_KEYS = {
   clients: 'serwispro_clients',
@@ -23,6 +23,7 @@ export function initializeLocalStorage(): void {
     localStorage.setItem(STORAGE_KEYS.vehicles, JSON.stringify(mockVehicles))
     localStorage.setItem(STORAGE_KEYS.equipment, JSON.stringify(mockEquipment))
     localStorage.setItem(STORAGE_KEYS.trips, JSON.stringify(mockTrips))
+    localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(mockOrders))
     localStorage.setItem(STORAGE_KEYS.initialized, 'true')
   }
 }
@@ -128,10 +129,10 @@ export function deleteTrip(id: string): void {
 
 // Zlecenia
 export function getOrders(): Order[] {
-  if (typeof window === 'undefined') return []
+  if (typeof window === 'undefined') return mockOrders
   initializeLocalStorage()
   const data = localStorage.getItem(STORAGE_KEYS.orders)
-  return data ? JSON.parse(data) : []
+  return data ? JSON.parse(data) : mockOrders
 }
 
 export function getOrderById(id: string): Order | undefined {

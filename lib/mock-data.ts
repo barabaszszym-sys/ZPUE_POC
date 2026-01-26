@@ -1,4 +1,4 @@
-import type { Client, Team, Vehicle, Equipment, Trip } from './types'
+import type { Client, Team, Vehicle, Equipment, Trip, Order, ProductType } from './types'
 
 export const mockClients: Client[] = [
   {
@@ -110,6 +110,64 @@ function generateMockTrips(): Trip[] {
   const today = new Date()
   const trips: Trip[] = []
   
+  // Wyjazdy powiązane ze zleceniami (stałe ID dla łatwego testowania)
+  const orderTrips: Trip[] = [
+    {
+      id: 'trip-order-1001-1',
+      clientId: 'client-1',
+      orderId: 'order-1001',
+      date: '2026-01-21',
+      startTime: '08:00',
+      endTime: '16:00',
+      teamId: 'team-1',
+      vehicleId: 'vehicle-1',
+      equipmentIds: ['equip-1', 'equip-5'],
+      status: 'in-progress',
+      notes: 'Zlecenie: order-1001\nWyrob: Rozdzielnice niskiego napiecia\nAdres: ul. Przemyslowa 15, 02-255 Warszawa',
+      events: [
+        { id: 'tev-1', type: 'created', description: 'Wyjazd utworzony', timestamp: '2026-01-20T10:00:00Z' },
+      ],
+      createdAt: '2026-01-20T10:00:00Z',
+      updatedAt: '2026-01-21T08:00:00Z',
+    },
+    {
+      id: 'trip-order-1003-1',
+      clientId: 'client-3',
+      orderId: 'order-1003',
+      date: '2026-01-25',
+      startTime: '09:00',
+      teamId: 'team-2',
+      vehicleId: 'vehicle-2',
+      equipmentIds: ['equip-1', 'equip-6'],
+      status: 'planned',
+      notes: 'Zlecenie: order-1003\nWyrob: Magazyny energii\nAdres: ul. Nadmorska 25, 80-001 Gdansk',
+      events: [
+        { id: 'tev-2', type: 'created', description: 'Wyjazd utworzony', timestamp: '2026-01-22T14:00:00Z' },
+      ],
+      createdAt: '2026-01-22T14:00:00Z',
+      updatedAt: '2026-01-22T14:00:00Z',
+    },
+    {
+      id: 'trip-order-1005-1',
+      clientId: 'client-5',
+      orderId: 'order-1005',
+      date: '2026-01-14',
+      startTime: '07:30',
+      endTime: '15:00',
+      teamId: 'team-3',
+      vehicleId: 'vehicle-3',
+      equipmentIds: ['equip-1', 'equip-2', 'equip-6'],
+      status: 'completed',
+      notes: 'Zlecenie: order-1005\nWyrob: Rozdzielnice sredniego napiecia\nAdres: ul. Biznesowa 42, 60-200 Poznan',
+      events: [
+        { id: 'tev-3', type: 'created', description: 'Wyjazd utworzony', timestamp: '2026-01-12T09:00:00Z' },
+        { id: 'tev-4', type: 'status_changed', description: 'Status zmieniony na "Zakonczony"', timestamp: '2026-01-14T15:00:00Z' },
+      ],
+      createdAt: '2026-01-12T09:00:00Z',
+      updatedAt: '2026-01-14T15:00:00Z',
+    },
+  ]
+  
   const tripTemplates = [
     { clientId: 'client-1', teamId: 'team-1', vehicleId: 'vehicle-1', equipmentIds: ['equip-1', 'equip-2'] },
     { clientId: 'client-2', teamId: 'team-2', vehicleId: 'vehicle-2', equipmentIds: ['equip-1', 'equip-4'] },
@@ -118,10 +176,9 @@ function generateMockTrips(): Trip[] {
     { clientId: 'client-5', teamId: 'team-2', vehicleId: 'vehicle-1', equipmentIds: ['equip-1', 'equip-3'] },
   ]
   
-  const statuses: Array<'planned' | 'in-progress' | 'completed' | 'cancelled'> = ['planned', 'in-progress', 'completed', 'cancelled']
   const times = ['08:00', '09:30', '11:00', '13:00', '14:30', '16:00']
   
-  // Generuj wyjazdy na najbliższe 30 dni (wstecz i w przód)
+  // Generuj wyjazdy na najblizsze 30 dni (wstecz i w przod)
   for (let dayOffset = -15; dayOffset <= 15; dayOffset++) {
     const date = new Date(today)
     date.setDate(date.getDate() + dayOffset)
@@ -151,14 +208,160 @@ function generateMockTrips(): Trip[] {
         vehicleId: template.vehicleId,
         equipmentIds: template.equipmentIds,
         status,
-        notes: Math.random() > 0.7 ? 'Przegląd okresowy instalacji' : undefined,
+        notes: Math.random() > 0.7 ? 'Przeglad okresowy instalacji' : undefined,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       })
     }
   }
   
+  // Dodaj wyjazdy powiazane ze zleceniami
+  trips.push(...orderTrips)
+  
   return trips.sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime))
 }
 
 export const mockTrips: Trip[] = generateMockTrips()
+
+// Testowe zlecenia
+export const mockOrders: Order[] = [
+  {
+    id: 'order-1001',
+    reportDate: '2026-01-15',
+    clientName: 'Fabryka Mebli Kowalski',
+    orderSymbol: 'ZAM/2026/001',
+    productType: 'Rozdzielnice niskiego napiecia' as ProductType,
+    serialNumber: 'RNN-2024-00125',
+    installationAddress: 'ul. Przemyslowa 15, 02-255 Warszawa',
+    defectDescription: 'Uszkodzony wylacznik glowny - nie zalaczy sie po wyladowaniu atmosferycznym.',
+    attachments: [],
+    contactPhone: '+48 22 123 45 67',
+    contactEmail: 'biuro@meblekowalski.pl',
+    acceptedCostWarning: true,
+    acceptedPrivacyPolicy: true,
+    status: 'in-progress',
+    realization: {
+      type: 'warranty',
+      costs: [
+        { id: 'cost-1', name: 'Wymiana wylacznika glownego', price: 1500 },
+        { id: 'cost-2', name: 'Dojazd ekipy', price: 350 },
+      ],
+      workScope: 'Wymiana uszkodzonego wylacznika glownego z diagnostyka instalacji',
+      estimatedCost: 1850,
+      notes: ''
+    },
+    events: [
+      { id: 'ev-1', type: 'created', description: 'Zlecenie zostalo utworzone', timestamp: '2026-01-15T08:30:00Z' },
+      { id: 'ev-2', type: 'status_changed', description: 'Status zmieniony na "W realizacji"', timestamp: '2026-01-16T10:00:00Z' },
+    ],
+    createdAt: '2026-01-15T08:30:00Z',
+    updatedAt: '2026-01-20T14:00:00Z',
+  },
+  {
+    id: 'order-1002',
+    reportDate: '2026-01-18',
+    clientName: 'Centrum Handlowe Galaxy',
+    orderSymbol: 'ZAM/2026/002',
+    productType: 'Stacje ladowania samochodow elektrycznych' as ProductType,
+    serialNumber: 'SLE-2025-00048',
+    installationAddress: 'ul. Handlowa 100, 30-001 Krakow',
+    defectDescription: 'Stacja ladowania nie komunikuje sie z aplikacja mobilna. Ladowanie dziala, ale brak danych w systemie.',
+    attachments: [],
+    contactPhone: '+48 12 987 65 43',
+    contactEmail: 'admin@galaxykrakow.pl',
+    acceptedCostWarning: true,
+    acceptedPrivacyPolicy: true,
+    status: 'evaluation',
+    events: [
+      { id: 'ev-3', type: 'created', description: 'Zlecenie zostalo utworzone', timestamp: '2026-01-18T11:00:00Z' },
+    ],
+    createdAt: '2026-01-18T11:00:00Z',
+    updatedAt: '2026-01-18T11:00:00Z',
+  },
+  {
+    id: 'order-1003',
+    reportDate: '2026-01-20',
+    clientName: 'Hotel Sloneczny',
+    orderSymbol: 'ZAM/2026/003',
+    productType: 'Magazyny energii' as ProductType,
+    serialNumber: 'ME-2024-00089',
+    installationAddress: 'ul. Nadmorska 25, 80-001 Gdansk',
+    defectDescription: 'Spadek pojemnosci magazynu energii o 30%. Podejrzenie uszkodzenia modulu baterii.',
+    attachments: [],
+    contactPhone: '+48 58 111 22 33',
+    contactEmail: 'recepcja@hotelsloneczny.pl',
+    acceptedCostWarning: true,
+    acceptedPrivacyPolicy: true,
+    status: 'pending',
+    realization: {
+      type: 'paid',
+      costs: [
+        { id: 'cost-3', name: 'Diagnostyka magazynu energii', price: 800 },
+        { id: 'cost-4', name: 'Wymiana modulu baterii', price: 12000 },
+        { id: 'cost-5', name: 'Kalibracja systemu', price: 500 },
+      ],
+      workScope: 'Pelna diagnostyka i wymiana uszkodzonego modulu baterii',
+      estimatedCost: 13300,
+      notes: 'Klient zaakceptowal wycene'
+    },
+    events: [
+      { id: 'ev-4', type: 'created', description: 'Zlecenie zostalo utworzone', timestamp: '2026-01-20T09:00:00Z' },
+      { id: 'ev-5', type: 'realization_updated', description: 'Dodano wycene prac', timestamp: '2026-01-21T14:00:00Z' },
+    ],
+    createdAt: '2026-01-20T09:00:00Z',
+    updatedAt: '2026-01-21T14:00:00Z',
+  },
+  {
+    id: 'order-1004',
+    reportDate: '2026-01-22',
+    clientName: 'Szpital Miejski nr 2',
+    orderSymbol: 'ZAM/2026/004',
+    productType: 'Kontenerowe stacje transformatorowe' as ProductType,
+    serialNumber: 'KST-2023-00156',
+    installationAddress: 'ul. Medyczna 8, 50-100 Wroclaw',
+    defectDescription: 'Alarm przegrzania transformatora. Wymagana pilna diagnostyka.',
+    attachments: [],
+    contactPhone: '+48 71 444 55 66',
+    contactEmail: 'techniczny@szpital2.wroclaw.pl',
+    acceptedCostWarning: true,
+    acceptedPrivacyPolicy: true,
+    status: 'new',
+    events: [
+      { id: 'ev-6', type: 'created', description: 'Zlecenie zostalo utworzone', timestamp: '2026-01-22T07:00:00Z' },
+    ],
+    createdAt: '2026-01-22T07:00:00Z',
+    updatedAt: '2026-01-22T07:00:00Z',
+  },
+  {
+    id: 'order-1005',
+    reportDate: '2026-01-10',
+    clientName: 'Biurowiec Skyline',
+    orderSymbol: 'ZAM/2026/005',
+    productType: 'Rozdzielnice sredniego napiecia' as ProductType,
+    serialNumber: 'RSN-2024-00078',
+    installationAddress: 'ul. Biznesowa 42, 60-200 Poznan',
+    defectDescription: 'Przeglad okresowy rozdzielnicy SN zgodnie z harmonogramem.',
+    attachments: [],
+    contactPhone: '+48 61 777 88 99',
+    contactEmail: 'administracja@skyline.poznan.pl',
+    acceptedCostWarning: true,
+    acceptedPrivacyPolicy: true,
+    status: 'completed',
+    realization: {
+      type: 'paid',
+      costs: [
+        { id: 'cost-6', name: 'Przeglad okresowy', price: 2500 },
+        { id: 'cost-7', name: 'Wymiana oleju izolacyjnego', price: 1800 },
+      ],
+      workScope: 'Kompleksowy przeglad z wymiana oleju',
+      estimatedCost: 4300,
+      notes: 'Realizacja zakonczona pomyslnie'
+    },
+    events: [
+      { id: 'ev-7', type: 'created', description: 'Zlecenie zostalo utworzone', timestamp: '2026-01-10T08:00:00Z' },
+      { id: 'ev-8', type: 'status_changed', description: 'Status zmieniony na "Zakonczone"', timestamp: '2026-01-15T16:00:00Z' },
+    ],
+    createdAt: '2026-01-10T08:00:00Z',
+    updatedAt: '2026-01-15T16:00:00Z',
+  },
+]

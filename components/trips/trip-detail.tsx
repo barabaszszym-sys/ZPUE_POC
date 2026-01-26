@@ -2,9 +2,10 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
-import type { Trip, Client, Team, Vehicle, Equipment, TripStatus, TripEvent, TripTask, TripAttachment } from '@/lib/types'
-import { tripStatusConfig } from '@/lib/types'
-import { getTrips, getClients, getTeams, getVehicles, getEquipment, saveTrip } from '@/lib/local-storage'
+import Link from 'next/link'
+import type { Trip, Client, Team, Vehicle, Equipment, TripStatus, TripEvent, TripTask, TripAttachment, Order } from '@/lib/types'
+import { tripStatusConfig, orderStatusConfig } from '@/lib/types'
+import { getTrips, getClients, getTeams, getVehicles, getEquipment, saveTrip, getOrderById } from '@/lib/local-storage'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -28,6 +29,8 @@ import {
   CheckSquare,
   Paperclip,
   History,
+  ClipboardList,
+  ExternalLink,
 } from 'lucide-react'
 import { TripTimeline } from './trip-timeline'
 import { TripTasks } from './trip-tasks'
