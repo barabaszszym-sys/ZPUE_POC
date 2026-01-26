@@ -9,34 +9,42 @@ import {
   Car,
   Wrench,
   BookOpen,
-  Receipt,
   ClipboardList,
   Settings,
   LayoutDashboard,
   Menu,
   X,
-  MessageSquare,
+  ChevronDown,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
 
-const menuItems = [
+const mainMenuItems = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
+  { name: "Zlecenia", href: "/zlecenia", icon: ClipboardList },
   { name: "Wyjazdy", href: "/wyjazdy", icon: Truck },
   { name: "Planowanie", href: "/planowanie", icon: Calendar },
+]
+
+const settingsMenuItems = [
   { name: "Ekipy", href: "/ekipy", icon: Users },
   { name: "Samochody", href: "/samochody", icon: Car },
   { name: "Sprzet", href: "/sprzet", icon: Wrench },
   { name: "Slowniki", href: "/slowniki", icon: BookOpen },
-  { name: "Rozliczenia", href: "/rozliczenia", icon: Receipt },
-  { name: "Zlecenia", href: "/zlecenia", icon: ClipboardList },
-  { name: "Ustawienia", href: "/ustawienia", icon: Settings },
 ]
 
 export function Sidebar() {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(
+    settingsMenuItems.some(item => pathname === item.href || pathname.startsWith(item.href + '/'))
+  )
 
   return (
     <>
@@ -73,15 +81,16 @@ export function Sidebar() {
             </div>
             <div>
               <h1 className="text-lg font-semibold text-foreground">{"ZPUE"}</h1>
-              <p className="text-xs text-muted-foreground">Panel zarządzania</p>
+              <p className="text-xs text-muted-foreground">Panel zarzadzania</p>
             </div>
           </div>
         </div>
 
         {/* Navigation */}
         <nav className="flex flex-col gap-1 p-4">
-          {menuItems.map((item) => {
-            const isActive = pathname === item.href
+          {/* Main menu items */}
+          {mainMenuItems.map((item) => {
+            const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href))
             return (
               <Link
                 key={item.href}
@@ -99,6 +108,38 @@ export function Sidebar() {
               </Link>
             )
           })}
+
+          {/* Settings collapsible */}
+          <Collapsible open={settingsOpen} onOpenChange={setSettingsOpen} className="mt-2">
+            <CollapsibleTrigger className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors">
+              <div className="flex items-center gap-3">
+                <Settings className="h-5 w-5" />
+                Ustawienia
+              </div>
+              <ChevronDown className={cn("h-4 w-4 transition-transform", settingsOpen && "rotate-180")} />
+            </CollapsibleTrigger>
+            <CollapsibleContent className="pl-4 mt-1 space-y-1">
+              {settingsMenuItems.map((item) => {
+                const isActive = pathname === item.href || pathname.startsWith(item.href + '/')
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                      isActive
+                        ? "bg-primary text-primary-foreground"
+                        : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                    )}
+                  >
+                    <item.icon className="h-4 w-4" />
+                    {item.name}
+                  </Link>
+                )
+              })}
+            </CollapsibleContent>
+          </Collapsible>
         </nav>
       </aside>
     </>
