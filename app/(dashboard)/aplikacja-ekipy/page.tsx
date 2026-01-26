@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
 import { mockTeams } from "@/lib/mock-data"
+import { MobileAppView } from "@/components/mobile/mobile-app-view"
 
 export default function AplikacjaEkipyPage() {
   const [selectedTeamId, setSelectedTeamId] = useState(mockTeams[0]?.id || "")
@@ -49,12 +50,8 @@ export default function AplikacjaEkipyPage() {
           {/* Screen bezel */}
           <div className="rounded-[2.5rem] bg-black p-[2px]">
             {/* Screen */}
-            <div className="relative h-[700px] w-[340px] overflow-hidden rounded-[2.4rem] bg-background">
-              <iframe
-                src={`/mobile?teamId=${selectedTeamId}`}
-                className="h-full w-full border-0"
-                title="Aplikacja ekipy"
-              />
+            <div className="relative h-[700px] w-[340px] overflow-hidden rounded-[2.4rem] bg-zinc-50">
+              <MobileAppView teamId={selectedTeamId} />
             </div>
           </div>
         </div>

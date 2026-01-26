@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import "@/app/globals.css"
 
 export const metadata: Metadata = {
   title: "ZPUE - Aplikacja Ekipy",
@@ -12,10 +11,8 @@ export default function MobileLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="pl">
-      <body className="min-h-screen bg-white text-zinc-900">
-        {children}
-      </body>
-    </html>
+    <div className="min-h-screen bg-zinc-50 text-zinc-900">
+      {children}
+    </div>
   )
 }

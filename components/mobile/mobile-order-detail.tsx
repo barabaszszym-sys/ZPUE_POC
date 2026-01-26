@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import { mockOrders, mockTrips, mockTeams, mockClients, mockVehicles, mockEquipment } from "@/lib/mock-data"
 import { orderStatusConfig, tripStatusConfig, realizationTypeConfig } from "@/lib/types"
 import { 
@@ -23,9 +22,10 @@ import { cn } from "@/lib/utils"
 interface MobileOrderDetailProps {
   orderId: string
   teamId: string
+  onBack?: () => void
 }
 
-export function MobileOrderDetail({ orderId, teamId }: MobileOrderDetailProps) {
+export function MobileOrderDetail({ orderId, teamId, onBack }: MobileOrderDetailProps) {
   const order = mockOrders.find(o => o.id === orderId)
   const team = mockTeams.find(t => t.id === teamId)
   const trip = mockTrips.find(t => t.orderId === orderId && t.teamId === teamId)
@@ -37,12 +37,10 @@ export function MobileOrderDetail({ orderId, teamId }: MobileOrderDetailProps) {
       <div className="flex flex-col items-center justify-center h-full gap-3 p-6 bg-white">
         <AlertCircle className="h-12 w-12 text-zinc-400" />
         <p className="text-zinc-500">Zlecenie nie zostalo znalezione</p>
-        <Link href={`/mobile?teamId=${teamId}`}>
-          <Button variant="outline" size="sm">
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Powrot do listy
-          </Button>
-        </Link>
+        <Button variant="outline" size="sm" onClick={onBack}>
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Powrot do listy
+        </Button>
       </div>
     )
   }
@@ -54,11 +52,9 @@ export function MobileOrderDetail({ orderId, teamId }: MobileOrderDetailProps) {
       {/* Header */}
       <header className="sticky top-0 z-10 border-b border-zinc-200 bg-white px-4 pb-3 pt-14">
         <div className="flex items-center gap-3">
-          <Link href={`/mobile?teamId=${teamId}`}>
-            <Button variant="ghost" size="icon" className="h-9 w-9 text-zinc-700">
-              <ArrowLeft className="h-5 w-5" />
-            </Button>
-          </Link>
+          <Button variant="ghost" size="icon" className="h-9 w-9 text-zinc-700" onClick={onBack}>
+            <ArrowLeft className="h-5 w-5" />
+          </Button>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
               <h1 className="text-lg font-semibold text-zinc-900 truncate">

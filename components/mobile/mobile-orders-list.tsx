@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import { mockOrders, mockTrips, mockTeams } from "@/lib/mock-data"
 import { orderStatusConfig } from "@/lib/types"
 import { MapPin, Calendar, ChevronRight, Wrench, User } from "lucide-react"
@@ -9,9 +8,10 @@ import { cn } from "@/lib/utils"
 
 interface MobileOrdersListProps {
   teamId: string
+  onSelectOrder?: (orderId: string) => void
 }
 
-export function MobileOrdersList({ teamId }: MobileOrdersListProps) {
+export function MobileOrdersList({ teamId, onSelectOrder }: MobileOrdersListProps) {
   const team = mockTeams.find(t => t.id === teamId)
   
   // Znajdz wyjazdy przypisane do tej ekipy
@@ -63,10 +63,10 @@ export function MobileOrdersList({ teamId }: MobileOrdersListProps) {
               const trip = teamTrips.find(t => t.orderId === order.id)
               
               return (
-                <Link
+                <button
                   key={order.id}
-                  href={`/mobile/zlecenia/${order.id}?teamId=${teamId}`}
-                  className="flex items-center gap-3 p-4 hover:bg-zinc-50 active:bg-zinc-100 transition-colors"
+                  onClick={() => onSelectOrder?.(order.id)}
+                  className="flex items-center gap-3 p-4 hover:bg-zinc-50 active:bg-zinc-100 transition-colors w-full text-left"
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
@@ -111,7 +111,7 @@ export function MobileOrdersList({ teamId }: MobileOrdersListProps) {
                   </div>
                   
                   <ChevronRight className="h-5 w-5 text-zinc-400 flex-shrink-0" />
-                </Link>
+                </button>
               )
             })}
           </div>
