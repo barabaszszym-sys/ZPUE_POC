@@ -15,6 +15,7 @@ import {
   Menu,
   X,
   ChevronDown,
+  Smartphone,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -30,6 +31,7 @@ const mainMenuItems = [
   { name: "Zlecenia", href: "/zlecenia", icon: ClipboardList },
   { name: "Wyjazdy", href: "/wyjazdy", icon: Truck },
   { name: "Planowanie", href: "/planowanie", icon: Calendar },
+  { name: "Aplikacja ekipy", href: "/aplikacja-ekipy", icon: Smartphone },
 ]
 
 const settingsMenuItems = [
