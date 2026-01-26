@@ -28,9 +28,9 @@ export function MobileOrdersList({ teamId }: MobileOrdersListProps) {
   })
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full bg-zinc-50">
       {/* Header */}
-      <header className="sticky top-0 z-10 border-b border-border bg-card px-4 pb-3 pt-14">
+      <header className="sticky top-0 z-10 border-b border-zinc-200 bg-white px-4 pb-3 pt-14">
         <div className="flex items-center gap-3">
           {team && (
             <div 
@@ -41,8 +41,8 @@ export function MobileOrdersList({ teamId }: MobileOrdersListProps) {
             </div>
           )}
           <div>
-            <h1 className="text-lg font-semibold text-foreground">{team?.name || "Ekipa"}</h1>
-            <p className="text-xs text-muted-foreground">{sortedOrders.length} zlecen przypisanych</p>
+            <h1 className="text-lg font-semibold text-zinc-900">{team?.name || "Ekipa"}</h1>
+            <p className="text-xs text-zinc-500">{sortedOrders.length} zlecen przypisanych</p>
           </div>
         </div>
       </header>
@@ -51,13 +51,13 @@ export function MobileOrdersList({ teamId }: MobileOrdersListProps) {
       <div className="flex-1 overflow-auto">
         {sortedOrders.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full gap-3 p-6 text-center">
-            <div className="h-16 w-16 rounded-full bg-muted flex items-center justify-center">
-              <Wrench className="h-8 w-8 text-muted-foreground" />
+            <div className="h-16 w-16 rounded-full bg-zinc-100 flex items-center justify-center">
+              <Wrench className="h-8 w-8 text-zinc-400" />
             </div>
-            <p className="text-muted-foreground">Brak przypisanych zlecen</p>
+            <p className="text-zinc-500">Brak przypisanych zlecen</p>
           </div>
         ) : (
-          <div className="divide-y divide-border">
+          <div className="divide-y divide-zinc-200 bg-white">
             {sortedOrders.map((order) => {
               const statusConfig = orderStatusConfig[order.status]
               const trip = teamTrips.find(t => t.orderId === order.id)
@@ -66,7 +66,7 @@ export function MobileOrdersList({ teamId }: MobileOrdersListProps) {
                 <Link
                   key={order.id}
                   href={`/mobile/zlecenia/${order.id}?teamId=${teamId}`}
-                  className="flex items-center gap-3 p-4 hover:bg-accent/50 active:bg-accent transition-colors"
+                  className="flex items-center gap-3 p-4 hover:bg-zinc-50 active:bg-zinc-100 transition-colors"
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
@@ -76,20 +76,20 @@ export function MobileOrdersList({ teamId }: MobileOrdersListProps) {
                       >
                         {statusConfig.label}
                       </Badge>
-                      <span className="text-xs text-muted-foreground font-mono">
+                      <span className="text-xs text-zinc-500 font-mono">
                         {order.orderSymbol}
                       </span>
                     </div>
                     
-                    <h3 className="font-medium text-foreground truncate mb-1">
+                    <h3 className="font-medium text-zinc-900 truncate mb-1">
                       {order.clientName}
                     </h3>
                     
-                    <p className="text-sm text-muted-foreground truncate mb-2">
+                    <p className="text-sm text-zinc-500 truncate mb-2">
                       {order.productType}
                     </p>
                     
-                    <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                    <div className="flex items-center gap-4 text-xs text-zinc-500">
                       <div className="flex items-center gap-1">
                         <MapPin className="h-3 w-3" />
                         <span className="truncate max-w-[120px]">
@@ -110,7 +110,7 @@ export function MobileOrdersList({ teamId }: MobileOrdersListProps) {
                     </div>
                   </div>
                   
-                  <ChevronRight className="h-5 w-5 text-muted-foreground flex-shrink-0" />
+                  <ChevronRight className="h-5 w-5 text-zinc-400 flex-shrink-0" />
                 </Link>
               )
             })}
