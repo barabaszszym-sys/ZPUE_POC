@@ -221,7 +221,11 @@ export function OrderTable() {
                 {filteredOrders.map((order) => {
                   const statusConfig = orderStatusConfig[order.status]
                   return (
-                    <TableRow key={order.id}>
+                    <TableRow 
+                      key={order.id} 
+                      className="cursor-pointer hover:bg-muted/50"
+                      onClick={() => window.location.href = `/zlecenia/${order.id}`}
+                    >
                       <TableCell className="font-mono text-xs">
                         {order.id.slice(0, 12)}...
                       </TableCell>
@@ -246,10 +250,12 @@ export function OrderTable() {
                         {truncateText(order.installationAddress, 40)}
                       </TableCell>
                       <TableCell className="text-right">
-                        <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
-                          <Eye className="h-4 w-4" />
-                          <span className="sr-only">Zobacz szczegoly</span>
-                        </Button>
+                        <Link href={`/zlecenia/${order.id}`} onClick={(e) => e.stopPropagation()}>
+                          <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                            <Eye className="h-4 w-4" />
+                            <span className="sr-only">Zobacz szczegoly</span>
+                          </Button>
+                        </Link>
                       </TableCell>
                     </TableRow>
                   )

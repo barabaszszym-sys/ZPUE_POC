@@ -93,15 +93,20 @@ export const productTypes = [
 export type ProductType = typeof productTypes[number]
 
 // Status zlecenia
-export type OrderStatus = 'new' | 'accepted' | 'in-progress' | 'completed' | 'rejected'
+export type OrderStatus = 'new' | 'evaluation' | 'pending' | 'in-progress' | 'completed' | 'rejected' | 'archived'
 
 export const orderStatusConfig: Record<OrderStatus, { label: string; color: string; bgColor: string }> = {
   'new': { label: 'Nowe', color: 'text-blue-700', bgColor: 'bg-blue-100' },
-  'accepted': { label: 'Przyjęte', color: 'text-indigo-700', bgColor: 'bg-indigo-100' },
+  'evaluation': { label: 'W ocenie', color: 'text-purple-700', bgColor: 'bg-purple-100' },
+  'pending': { label: 'Oczekujace', color: 'text-indigo-700', bgColor: 'bg-indigo-100' },
   'in-progress': { label: 'W realizacji', color: 'text-amber-700', bgColor: 'bg-amber-100' },
-  'completed': { label: 'Zakończone', color: 'text-green-700', bgColor: 'bg-green-100' },
+  'completed': { label: 'Zakonczone', color: 'text-green-700', bgColor: 'bg-green-100' },
   'rejected': { label: 'Odrzucone', color: 'text-red-700', bgColor: 'bg-red-100' },
+  'archived': { label: 'Zarchiwizowane', color: 'text-gray-700', bgColor: 'bg-gray-100' },
 }
+
+// Kolejność statusów do dropdown
+export const orderStatusFlow: OrderStatus[] = ['new', 'evaluation', 'pending', 'in-progress', 'completed', 'rejected']
 
 // Zgłoszenie / Zlecenie
 export interface Order {
