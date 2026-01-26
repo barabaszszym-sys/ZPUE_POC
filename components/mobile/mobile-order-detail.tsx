@@ -124,7 +124,7 @@ export function MobileOrderDetail({ orderId, teamId, onBack }: MobileOrderDetail
         </TabsList>
 
         {/* Tab: Szczegoly */}
-        <TabsContent value="details" className="flex-1 overflow-auto p-4 space-y-4 mt-0">
+        <TabsContent value="details" className="flex-1 overflow-auto p-4 pb-24 space-y-4 mt-0">
           {/* Produkt */}
           <Card className="bg-white border-zinc-200">
             <CardHeader className="pb-2">
@@ -317,7 +317,7 @@ export function MobileOrderDetail({ orderId, teamId, onBack }: MobileOrderDetail
         </TabsContent>
 
         {/* Tab: Realizacja */}
-        <TabsContent value="realization" className="flex-1 overflow-auto p-4 space-y-4 mt-0">
+        <TabsContent value="realization" className="flex-1 overflow-auto p-4 pb-24 space-y-4 mt-0">
           <Card className="bg-white border-zinc-200">
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium flex items-center gap-2 text-zinc-900">
@@ -375,7 +375,7 @@ export function MobileOrderDetail({ orderId, teamId, onBack }: MobileOrderDetail
         </TabsContent>
 
         {/* Tab: Dokumentacja */}
-        <TabsContent value="documentation" className="flex-1 overflow-auto p-4 space-y-4 mt-0">
+        <TabsContent value="documentation" className="flex-1 overflow-auto p-4 pb-24 space-y-4 mt-0">
           <Card className="bg-white border-zinc-200">
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium flex items-center gap-2 text-zinc-900">
@@ -417,6 +417,19 @@ export function MobileOrderDetail({ orderId, teamId, onBack }: MobileOrderDetail
           </Card>
         </TabsContent>
       </Tabs>
+
+      {/* Bottom Bar */}
+      <div className="sticky bottom-0 z-10 border-t border-zinc-200 bg-white px-4 py-3 pb-8">
+        <Button 
+          className="w-full h-12 bg-green-600 hover:bg-green-700 text-white font-medium text-base"
+          onClick={() => {
+            // TODO: Implement order completion logic
+            alert('Funkcja zakonczenia zlecenia zostanie zaimplementowana')
+          }}
+        >
+          Zakoncz zlecenie
+        </Button>
+      </div>
     </div>
   )
 }
