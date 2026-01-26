@@ -1,11 +1,12 @@
 "use client"
 
+import Link from 'next/link'
 import type { Trip, Client, Team, Vehicle } from '@/lib/types'
 import { tripStatusConfig } from '@/lib/types'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Clock, MapPin, Users, Car, Pencil, Trash2 } from 'lucide-react'
+import { Clock, MapPin, Users, Car, Pencil, Trash2, Eye } from 'lucide-react'
 
 interface TripCardProps {
   trip: Trip
@@ -73,6 +74,16 @@ export function TripCard({ trip, client, team, vehicle, onEdit, onDelete }: Trip
           </div>
           
           <div className="flex flex-col gap-1">
+            <Link href={`/wyjazdy/${trip.id}`}>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8"
+              >
+                <Eye className="h-4 w-4" />
+                <span className="sr-only">Podglad</span>
+              </Button>
+            </Link>
             <Button
               variant="ghost"
               size="icon"
@@ -89,7 +100,7 @@ export function TripCard({ trip, client, team, vehicle, onEdit, onDelete }: Trip
               onClick={() => onDelete(trip.id)}
             >
               <Trash2 className="h-4 w-4" />
-              <span className="sr-only">Usuń</span>
+              <span className="sr-only">Usun</span>
             </Button>
           </div>
         </div>

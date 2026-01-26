@@ -13,7 +13,8 @@ import {
 } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { MoreHorizontal, Pencil, Trash2 } from 'lucide-react'
+import { MoreHorizontal, Pencil, Trash2, Eye } from 'lucide-react'
+import { useRouter } from 'next/navigation'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -52,6 +53,7 @@ export function TripListView({
   onEditTrip,
   onDeleteTrip,
 }: TripListViewProps) {
+  const router = useRouter()
   const getClient = (clientId: string) => clients.find(c => c.id === clientId)
   const getTeam = (teamId: string) => teams.find(t => t.id === teamId)
   const getVehicle = (vehicleId: string) => vehicles.find(v => v.id === vehicleId)
@@ -92,7 +94,11 @@ export function TripListView({
             const vehicle = getVehicle(trip.vehicleId)
             
             return (
-              <TableRow key={trip.id}>
+              <TableRow 
+                key={trip.id}
+                className="cursor-pointer hover:bg-muted/50"
+                onClick={() => router.push(`/wyjazdy/${trip.id}`)}
+              >
                 <TableCell>
                   <div>
                     <p className="font-medium">{client?.name || 'Nieznany klient'}</p>
@@ -133,15 +139,19 @@ export function TripListView({
                     {statusLabels[trip.status]}
                   </Badge>
                 </TableCell>
-                <TableCell>
+                <TableCell onClick={(e) => e.stopPropagation()}>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button variant="ghost" size="icon" className="h-8 w-8">
                         <MoreHorizontal className="h-4 w-4" />
-                        <span className="sr-only">Otwórz menu</span>
+                        <span className="sr-only">Otworz menu</span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
+                      <DropdownMenuItem onClick={() => router.push(`/wyjazdy/${trip.id}`)}>
+                        <Eye className="h-4 w-4 mr-2" />
+                        Podglad
+                      </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => onEditTrip(trip)}>
                         <Pencil className="h-4 w-4 mr-2" />
                         Edytuj
@@ -151,7 +161,7 @@ export function TripListView({
                         className="text-destructive focus:text-destructive"
                       >
                         <Trash2 className="h-4 w-4 mr-2" />
-                        Usuń
+                        Usun
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
