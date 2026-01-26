@@ -46,12 +46,16 @@ export default function DashboardPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Link href="/feedback">
+              <a 
+                href="https://elevenlabs.io/app/talk-to?agent_id=agent_6601kfjtkdene3684wzbfy24rfs2&branch_id=agtbrch_3101kfjtkgmmfvprh16bn1qrn01d" 
+                target="_blank" 
+                rel="noopener noreferrer"
+              >
                 <Button variant="outline" className="w-full gap-2 bg-transparent">
                   <Plus className="h-4 w-4" />
                   Nowy feedback
                 </Button>
-              </Link>
+              </a>
             </CardContent>
           </Card>
 
