@@ -88,7 +88,7 @@ export function MobileOrdersList({ teamId, onSelectOrder }: MobileOrdersListProp
           )}
           <div>
             <h1 className="text-lg font-semibold text-zinc-900">{team?.name || "Ekipa"}</h1>
-            <p className="text-xs text-zinc-500">{ordersWithTrips.length} zlecen przypisanych</p>
+            <p className="text-xs text-zinc-500">{ordersWithTrips.length} zleceń przypisanych</p>
           </div>
         </div>
       </header>
@@ -96,12 +96,12 @@ export function MobileOrdersList({ teamId, onSelectOrder }: MobileOrdersListProp
       {/* Orders list */}
       <div className="flex-1 overflow-auto">
         {ordersWithTrips.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-full gap-3 p-6 text-center">
-            <div className="h-16 w-16 rounded-full bg-zinc-100 flex items-center justify-center">
-              <Wrench className="h-8 w-8 text-zinc-400" />
+            <div className="flex flex-col items-center justify-center h-full gap-3 p-6 text-center">
+              <div className="h-16 w-16 rounded-full bg-zinc-100 flex items-center justify-center">
+                <Wrench className="h-8 w-8 text-zinc-400" />
+              </div>
+              <p className="text-zinc-500">Brak przypisanych zleceń</p>
             </div>
-            <p className="text-zinc-500">Brak przypisanych zlecen</p>
-          </div>
         ) : (
           <div className="space-y-0">
             {sortedDates.map((dateKey) => (

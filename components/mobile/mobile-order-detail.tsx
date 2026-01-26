@@ -31,12 +31,12 @@ interface MobileOrderDetailProps {
   onBack?: () => void
 }
 
-// Przykladowe zadania do realizacji
+// Przykładowe zadania do realizacji
 const defaultTasks = [
   { id: "task-1", label: "Dotarcie na miejsce", completed: false },
   { id: "task-2", label: "Kontakt z klientem", completed: false },
   { id: "task-3", label: "Diagnoza usterki", completed: false },
-  { id: "task-4", label: "Naprawa/wymiana elementow", completed: false },
+  { id: "task-4", label: "Naprawa/wymiana elementów", completed: false },
   { id: "task-5", label: "Testy funkcjonalne", completed: false },
   { id: "task-6", label: "Dokumentacja fotograficzna", completed: false },
   { id: "task-7", label: "Podpis klienta", completed: false },
@@ -62,14 +62,14 @@ export function MobileOrderDetail({ orderId, teamId, onBack }: MobileOrderDetail
 
   if (!order) {
     return (
-      <div className="flex flex-col items-center justify-center h-full gap-3 p-6 bg-white">
-        <AlertCircle className="h-12 w-12 text-zinc-400" />
-        <p className="text-zinc-500">Zlecenie nie zostalo znalezione</p>
-        <Button variant="outline" size="sm" onClick={onBack}>
-          <ArrowLeft className="h-4 w-4 mr-2" />
-          Powrot do listy
-        </Button>
-      </div>
+    <div className="flex flex-col items-center justify-center h-full gap-3 p-6 bg-white">
+      <AlertCircle className="h-12 w-12 text-zinc-400" />
+      <p className="text-zinc-500">Zlecenie nie zostało znalezione</p>
+      <Button variant="outline" size="sm" onClick={onBack}>
+        <ArrowLeft className="h-4 w-4 mr-2" />
+        Powrót do listy
+      </Button>
+    </div>
     )
   }
 
@@ -107,7 +107,7 @@ export function MobileOrderDetail({ orderId, teamId, onBack }: MobileOrderDetail
             value="details" 
             className="rounded-none border-b-2 border-transparent data-[state=active]:border-blue-600 data-[state=active]:bg-transparent data-[state=active]:text-blue-600 text-zinc-600"
           >
-            Szczegoly
+            Szczegóły
           </TabsTrigger>
           <TabsTrigger 
             value="realization"
@@ -123,7 +123,7 @@ export function MobileOrderDetail({ orderId, teamId, onBack }: MobileOrderDetail
           </TabsTrigger>
         </TabsList>
 
-        {/* Tab: Szczegoly */}
+        {/* Tab: Szczegóły */}
         <TabsContent value="details" className="flex-1 overflow-auto p-4 pb-24 space-y-4 mt-0">
           {/* Produkt */}
           <Card className="bg-white border-zinc-200">
@@ -246,7 +246,7 @@ export function MobileOrderDetail({ orderId, teamId, onBack }: MobileOrderDetail
 
                 {equipment.length > 0 && (
                   <div>
-                    <p className="text-xs text-zinc-500 mb-1">Sprzet:</p>
+                    <p className="text-xs text-zinc-500 mb-1">Sprzęt:</p>
                     <div className="flex flex-wrap gap-1">
                       {equipment.map(eq => (
                         <Badge key={eq.id} variant="outline" className="text-xs border-zinc-300 text-zinc-700">
@@ -322,7 +322,7 @@ export function MobileOrderDetail({ orderId, teamId, onBack }: MobileOrderDetail
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium flex items-center gap-2 text-zinc-900">
                 <CheckSquare className="h-4 w-4 text-zinc-500" />
-                Lista zadan ({completedCount}/{tasks.length})
+                Lista zadań ({completedCount}/{tasks.length})
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -358,7 +358,7 @@ export function MobileOrderDetail({ orderId, teamId, onBack }: MobileOrderDetail
             <CardContent className="pt-4">
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-zinc-500">Postep realizacji</span>
+                  <span className="text-zinc-500">Postęp realizacji</span>
                   <span className="font-medium text-zinc-900">
                     {Math.round((completedCount / tasks.length) * 100)}%
                   </span>
@@ -380,7 +380,7 @@ export function MobileOrderDetail({ orderId, teamId, onBack }: MobileOrderDetail
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium flex items-center gap-2 text-zinc-900">
                 <FileText className="h-4 w-4 text-zinc-500" />
-                Protokol odbioru prac
+                Protokół odbioru prac
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -410,7 +410,7 @@ export function MobileOrderDetail({ orderId, teamId, onBack }: MobileOrderDetail
                 </div>
                 <p className="text-sm font-medium text-zinc-900 mb-1">TBD - W przygotowaniu</p>
                 <p className="text-xs text-zinc-500 max-w-[200px]">
-                  Mozliwosc dodania zdjec z realizacji
+                  Możliwość dodania zdjęć z realizacji
                 </p>
               </div>
             </CardContent>
@@ -424,10 +424,10 @@ export function MobileOrderDetail({ orderId, teamId, onBack }: MobileOrderDetail
           className="w-full h-12 bg-green-600 hover:bg-green-700 text-white font-medium text-base"
           onClick={() => {
             // TODO: Implement order completion logic
-            alert('Funkcja zakonczenia zlecenia zostanie zaimplementowana')
+            alert('Funkcja zakończenia zlecenia zostanie zaimplementowana')
           }}
         >
-          Zakoncz zlecenie
+          Zakończ zlecenie
         </Button>
       </div>
     </div>
