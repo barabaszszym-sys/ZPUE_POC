@@ -2,10 +2,11 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
-import type { Order, OrderStatus, OrderEvent } from '@/lib/types'
+import type { Order, OrderStatus, OrderEvent, OrderRealization } from '@/lib/types'
 import { orderStatusConfig, orderStatusFlow, productTypes } from '@/lib/types'
 import { OrderTimeline } from './order-timeline'
 import { OrderRealizationCard } from './order-realization'
+import { RealizationDialog } from './realization-dialog'
 import { getOrderById, saveOrder } from '@/lib/local-storage'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -66,6 +67,7 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
   const [isEditing, setIsEditing] = useState(false)
   const [editedOrder, setEditedOrder] = useState<Order | null>(null)
   const [archiveDialogOpen, setArchiveDialogOpen] = useState(false)
+  const [realizationDialogOpen, setRealizationDialogOpen] = useState(false)
 
   const loadOrder = useCallback(() => {
     const data = getOrderById(orderId)
@@ -146,7 +148,25 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
   }
 
   const handleManageRealization = () => {
-    router.push(`/zlecenia/${orderId}/realizacja`)
+    setRealizationDialogOpen(true)
+  }
+
+  const handleSaveRealization = (realization: OrderRealization) => {
+    if (!order) return
+    const newEvent: OrderEvent = {
+      id: `event-${Date.now()}`,
+      type: 'realization_updated',
+      description: realization.type 
+        ? `Realizacja zaktualizowana: ${realization.type === 'warranty' ? 'Reklamacja' : 'Prace dodatkowe'}, koszt: ${realization.estimatedCost?.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN' }) || '0 zl'}`
+        : 'Dane realizacji zostaly zaktualizowane',
+      timestamp: new Date().toISOString(),
+      metadata: { realization }
+    }
+    const events = order.events || []
+    const updated = { ...order, realization, events: [...events, newEvent] }
+    saveOrder(updated)
+    setOrder(updated)
+    setEditedOrder(updated)
   }
 
   if (!order) {
@@ -292,6 +312,14 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      {/* Dialog realizacji */}
+      <RealizationDialog
+        open={realizationDialogOpen}
+        onOpenChange={setRealizationDialogOpen}
+        realization={order.realization}
+        onSave={handleSaveRealization}
+      />
     </div>
   )
 }

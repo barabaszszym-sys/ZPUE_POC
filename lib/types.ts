@@ -116,11 +116,19 @@ export const realizationTypeConfig: Record<RealizationType, { label: string; col
   'paid': { label: 'Dodatkowo platne', color: 'text-blue-700', bgColor: 'bg-blue-100' },
 }
 
+// Koszt w realizacji
+export interface RealizationCost {
+  id: string
+  name: string
+  price: number
+}
+
 // Realizacja zlecenia
 export interface OrderRealization {
   type: RealizationType | null
+  costs: RealizationCost[] // Lista kosztów
   workScope: string // Zakres prac
-  estimatedCost: number | null // Wycena
+  estimatedCost: number | null // Wycena (suma kosztów)
   notes: string // Uwagi
 }
 
