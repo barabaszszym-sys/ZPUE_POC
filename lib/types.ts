@@ -75,3 +75,50 @@ export const tripStatusConfig: Record<TripStatus, { label: string; color: string
   'completed': { label: 'Zakończony', color: 'text-green-700', bgColor: 'bg-green-100' },
   'cancelled': { label: 'Anulowany', color: 'text-gray-700', bgColor: 'bg-gray-100' },
 }
+
+// Typy wyrobów
+export const productTypes = [
+  'Stacje ładowania samochodów elektrycznych',
+  'Stacje ładowania samochodów elektrycznych z magazynem energii',
+  'Magazyny energii',
+  'Kontenerowe stacje transformatorowe',
+  'Rozdzielnice średniego napięcia',
+  'Rozdzielnice niskiego napięcia',
+  'Słupowe stacje transformatorowe',
+  'Łączniki napowietrzne',
+  'Żerdzie i fundamenty',
+  'Szynoprzewody',
+] as const
+
+export type ProductType = typeof productTypes[number]
+
+// Status zlecenia
+export type OrderStatus = 'new' | 'accepted' | 'in-progress' | 'completed' | 'rejected'
+
+export const orderStatusConfig: Record<OrderStatus, { label: string; color: string; bgColor: string }> = {
+  'new': { label: 'Nowe', color: 'text-blue-700', bgColor: 'bg-blue-100' },
+  'accepted': { label: 'Przyjęte', color: 'text-indigo-700', bgColor: 'bg-indigo-100' },
+  'in-progress': { label: 'W realizacji', color: 'text-amber-700', bgColor: 'bg-amber-100' },
+  'completed': { label: 'Zakończone', color: 'text-green-700', bgColor: 'bg-green-100' },
+  'rejected': { label: 'Odrzucone', color: 'text-red-700', bgColor: 'bg-red-100' },
+}
+
+// Zgłoszenie / Zlecenie
+export interface Order {
+  id: string
+  reportDate: string // Data zgłoszenia
+  clientName: string // Nazwa klienta
+  orderSymbol: string // Symbol zamówienia/faktury
+  productType: ProductType // Nazwa wyrobu
+  serialNumber: string // Nr fabryczny urządzenia
+  installationAddress: string // Miejsce instalacji (pełen adres)
+  defectDescription: string // Opis wady
+  attachments: string[] // Placeholder - nazwy plików
+  contactPhone: string // Telefon kontaktowy
+  contactEmail: string // E-mail kontaktowy
+  acceptedCostWarning: boolean // Checkbox o kosztach
+  acceptedPrivacyPolicy: boolean // Checkbox RODO
+  status: OrderStatus
+  createdAt: string
+  updatedAt: string
+}

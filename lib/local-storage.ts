@@ -1,4 +1,4 @@
-import type { Client, Team, Vehicle, Equipment, Trip } from './types'
+import type { Client, Team, Vehicle, Equipment, Trip, Order } from './types'
 import { mockClients, mockTeams, mockVehicles, mockEquipment, mockTrips } from './mock-data'
 
 const STORAGE_KEYS = {
@@ -7,6 +7,7 @@ const STORAGE_KEYS = {
   vehicles: 'serwispro_vehicles',
   equipment: 'serwispro_equipment',
   trips: 'serwispro_trips',
+  orders: 'serwispro_orders',
   initialized: 'serwispro_initialized',
 }
 
@@ -123,4 +124,32 @@ export function saveTrip(trip: Trip): void {
 export function deleteTrip(id: string): void {
   const trips = getTrips().filter(t => t.id !== id)
   localStorage.setItem(STORAGE_KEYS.trips, JSON.stringify(trips))
+}
+
+// Zlecenia
+export function getOrders(): Order[] {
+  if (typeof window === 'undefined') return []
+  initializeLocalStorage()
+  const data = localStorage.getItem(STORAGE_KEYS.orders)
+  return data ? JSON.parse(data) : []
+}
+
+export function getOrderById(id: string): Order | undefined {
+  return getOrders().find(o => o.id === id)
+}
+
+export function saveOrder(order: Order): void {
+  const orders = getOrders()
+  const index = orders.findIndex(o => o.id === order.id)
+  if (index >= 0) {
+    orders[index] = { ...order, updatedAt: new Date().toISOString() }
+  } else {
+    orders.push({ ...order, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() })
+  }
+  localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders))
+}
+
+export function deleteOrder(id: string): void {
+  const orders = getOrders().filter(o => o.id !== id)
+  localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders))
 }
