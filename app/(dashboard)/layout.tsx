@@ -9,8 +9,8 @@ export default function DashboardLayout({
   return (
     <div className="min-h-screen bg-background">
       <Sidebar />
-      <main className="md:ml-64">
-        {children}
+      <main className="min-w-0 md:ml-16 lg:ml-[272px]">
+        <div className="mx-auto w-full max-w-[1360px]">{children}</div>
       </main>
     </div>
   )

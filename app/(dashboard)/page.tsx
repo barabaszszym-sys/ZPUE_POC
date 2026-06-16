@@ -3,7 +3,7 @@ import { DashboardHeader } from "@/components/dashboard-header"
 import { StatsPlaceholder } from "@/components/stats-placeholder"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { MessageSquare, Plus, Calendar, Truck, FileText } from "lucide-react"
+import { MessageSquare, Plus, Calendar, Truck, FileText, LayoutDashboard } from "lucide-react"
 
 export default function DashboardPage() {
   return (
@@ -11,8 +11,9 @@ export default function DashboardPage() {
       <DashboardHeader
         title="Dashboard"
         description="Przegląd aktywności i statystyk ekip serwisowych"
+        icon={LayoutDashboard}
       />
-      <div className="flex-1 p-6 space-y-6">
+      <div className="page-enter flex-1 space-y-5 px-4 py-6 lg:px-8">
         {/* Quick actions */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card>
