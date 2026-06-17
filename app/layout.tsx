@@ -8,7 +8,7 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'SerwisPro - Panel zarządzania ekipami serwisowymi',
+  title: 'eZPUE - Panel zarządzania ekipami serwisowymi',
   description: 'System zarządzania wyjazdami ekip serwisowych',
   generator: 'v0.app',
   icons: {
@@ -36,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="pl">
+    <html lang="pl" className="bg-background">
       <body className={`font-sans antialiased`}>
         {children}
         <Analytics />
