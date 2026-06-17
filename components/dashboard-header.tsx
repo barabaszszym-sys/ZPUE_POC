@@ -1,36 +1,51 @@
-import { Bell, Search } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
+import { Bell, Search, LayoutDashboard } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
 interface DashboardHeaderProps {
   title: string
   description?: string
+  icon?: LucideIcon
 }
 
-export function DashboardHeader({ title, description }: DashboardHeaderProps) {
+export function DashboardHeader({ title, description, icon: Icon = LayoutDashboard }: DashboardHeaderProps) {
   return (
-    <header className="flex flex-col gap-4 border-b border-border bg-card px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
-      <div>
-        <h1 className="text-2xl font-semibold text-foreground">{title}</h1>
-        {description && (
-          <p className="mt-1 text-sm text-muted-foreground">{description}</p>
-        )}
-      </div>
-      <div className="flex items-center gap-3">
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            placeholder="Szukaj..."
-            className="w-full pl-9 sm:w-64"
-          />
+    <>
+      <header className="flex min-h-[88px] flex-col gap-4 px-4 py-5 md:flex-row md:items-center md:justify-between md:gap-3 lg:px-8">
+        <div className="flex flex-1 items-center gap-4 pl-12 md:pl-0 lg:gap-3.5">
+          <div
+            className="flex size-12 shrink-0 items-center justify-center rounded-full bg-card shadow-xs ring-1 ring-inset ring-border"
+            aria-hidden="true"
+          >
+            <Icon className="size-6 text-muted-foreground" />
+          </div>
+          <div className="space-y-1">
+            <h1 className="text-base font-medium text-balance text-foreground lg:text-lg">{title}</h1>
+            {description && (
+              <p className="text-sm leading-relaxed text-pretty text-muted-foreground">{description}</p>
+            )}
+          </div>
         </div>
-        <Button variant="outline" size="icon" className="relative bg-transparent">
-          <Bell className="h-5 w-5" />
-          <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[10px] font-medium text-destructive-foreground">
-            3
-          </span>
-        </Button>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="relative w-full max-w-[300px] sm:w-auto">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input placeholder="Szukaj..." className="pl-9 pr-12 sm:w-64" />
+            <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:block">
+              ⌘ K
+            </kbd>
+          </div>
+          <Button variant="outline" size="icon" className="relative" aria-label="Powiadomienia">
+            <Bell className="h-5 w-5" />
+            <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[10px] font-medium text-destructive-foreground">
+              3
+            </span>
+          </Button>
+        </div>
+      </header>
+      <div className="px-4 lg:px-8">
+        <div className="h-px w-full bg-border" />
       </div>
-    </header>
+    </>
   )
 }
